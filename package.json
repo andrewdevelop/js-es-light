@@ -1,0 +1,58 @@
+{
+  "name": "js-es-light",
+  "version": "0.1.0",
+  "description": "A small event-sourcing library for TypeScript: aggregates, event store, optional Postgres backend, GDPR crypto-shredding. Runtime-agnostic core (Node, Bun, Deno, Workers) — designed to sit behind Hono.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./memstore": {
+      "types": "./dist/memstore/index.d.ts",
+      "import": "./dist/memstore/index.js"
+    },
+    "./pgstore": {
+      "types": "./dist/pgstore/index.d.ts",
+      "import": "./dist/pgstore/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "example:hono": "tsx examples/hono/server.ts",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check .",
+    "ci": "biome check . && tsc --noEmit && vitest run"
+  },
+  "peerDependencies": {
+    "pg": "^8.11.0"
+  },
+  "peerDependenciesMeta": {
+    "pg": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@hono/node-server": "^1.13.0",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "hono": "^4.6.0",
+    "pg": "^8.13.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
