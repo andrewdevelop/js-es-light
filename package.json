@@ -4,6 +4,25 @@
   "description": "A small event-sourcing library for TypeScript: aggregates, event store, optional Postgres backend, GDPR crypto-shredding. Runtime-agnostic core (Node, Bun, Deno, Workers) — designed to sit behind Hono.",
   "type": "module",
   "license": "MIT",
+  "author": "Andrew Develop",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andrewdevelop/js-es-light.git"
+  },
+  "homepage": "https://github.com/andrewdevelop/js-es-light#readme",
+  "bugs": {
+    "url": "https://github.com/andrewdevelop/js-es-light/issues"
+  },
+  "keywords": [
+    "event-sourcing",
+    "cqrs",
+    "ddd",
+    "hono",
+    "postgres",
+    "gdpr",
+    "crypto-shredding",
+    "typescript"
+  ],
   "engines": {
     "node": ">=20"
   },
@@ -34,7 +53,8 @@
     "lint": "biome lint .",
     "format": "biome format --write .",
     "check": "biome check .",
-    "ci": "biome check . && tsc --noEmit && vitest run"
+    "ci": "biome check . && tsc --noEmit && vitest run",
+    "prepublishOnly": "npm run ci && npm run build"
   },
   "peerDependencies": {
     "pg": "^8.11.0"
@@ -54,5 +74,9 @@
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": false
   }
 }
